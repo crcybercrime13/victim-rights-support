@@ -1,9 +1,23 @@
 import React, { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ShieldCheck, ArrowRight, ArrowLeft, ChevronRight, Home as HomeIcon, CheckCircle, Info, AlertCircle, ArrowUpRight } from 'lucide-react';
+import {
+  ShieldCheck,
+  ArrowRight,
+  ArrowLeft,
+  ChevronRight,
+  Home as HomeIcon,
+  CheckCircle,
+  Info,
+  AlertCircle,
+  ArrowUpRight,
+} from 'lucide-react';
+
 import * as LucideIcons from 'lucide-react';
 
-// --- DATA ---
+// ==============================
+// DATA
+// ==============================
+
 const cardData = [
   {
     id: 1,
@@ -196,124 +210,381 @@ const cardData = [
   }
 ];
 
-// --- INTERNAL COMPONENTS ---
+// ==============================
+// HERO SECTION
+// ==============================
+
+
 
 const Hero = () => {
   return (
-    <section className="relative pt-20 pb-12 lg:pt-32 lg:pb-24 overflow-hidden">
-      <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-      <div className="absolute top-0 -right-4 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-      <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+    <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 pt-8 pb-5 lg:pt-10 lg:pb-6 min-h-[58vh] flex items-start">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="text-center max-w-4xl mx-auto">
-          <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full text-xs font-bold mb-6 border border-blue-100 shadow-sm">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Trusted NGO & Government Support Network</span>
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop"
+          alt="Cyber Security"
+          className="w-full h-full object-cover opacity-[0.12]"
+        />
+      </div>
+
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-950/95 via-blue-950/90 to-indigo-950/95"></div>
+
+      {/* Animated Background */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-0 left-0 w-60 h-60 bg-cyan-500/20 rounded-full blur-3xl animate-pulse"></div>
+
+        <div className="absolute bottom-0 right-0 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl animate-pulse"></div>
+
+        <div className="absolute top-1/2 left-1/2 w-56 h-56 bg-purple-500/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 animate-pulse"></div>
+      </div>
+
+      {/* Grid Effect */}
+      <div className="absolute inset-0 opacity-10 bg-[linear-gradient(rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+
+        {/* Upper Alignment */}
+        <div className="text-center max-w-3xl mx-auto pt-2 sm:pt-4">
+
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 px-3 py-1.5 rounded-full text-white text-[11px] font-semibold shadow-xl mb-3 animate-bounce">
+
+            <ShieldCheck className="w-3.5 h-3.5 text-cyan-300" />
+
+            Trusted NGO & Government Support Network
+
           </div>
-          
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-gray-900 tracking-tight mb-6 leading-[1.1]">
-           <span className="gradient-text"> Victim Rights & Support</span>
+
+          {/* Heading */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-3">
+
+            <span className="block text-white opacity-0 animate-[fadeInUp_1s_ease_forwards] tracking-wide">
+              Victim Rights
+            </span>
+
+            <span className="relative inline-block opacity-0 animate-[zoomGlow_1.5s_ease_forwards]">
+
+              <span className="block bg-gradient-to-r from-cyan-300 via-blue-300 to-indigo-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(59,130,246,0.7)]">
+                & Support
+              </span>
+
+              {/* Animated Glow */}
+              <span className="absolute inset-0 blur-2xl bg-cyan-400/20 animate-pulse rounded-full"></span>
+
+            </span>
+
           </h1>
-          
-          <p className="text-base md:text-lg text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto px-4">
-            Empowering survivors with professional legal aid, psychological support, and immediate response tools. Your digital safety is our ultimate priority.
+
+          {/* Description */}
+          <p className="text-sm md:text-base text-blue-100/90 leading-relaxed max-w-xl mx-auto mb-4 opacity-0 animate-[fadeIn_2s_ease_forwards]">
+
+            Empowering survivors with professional legal aid, psychological support,
+            and immediate response tools. Your digital safety is our ultimate priority.
+
           </p>
+
+          {/* Buttons */}
+          <div className="flex flex-wrap justify-center gap-3 opacity-0 animate-[fadeIn_2.5s_ease_forwards]">
+
+            <button className="bg-white text-slate-900 px-5 py-2.5 rounded-xl font-bold text-sm hover:scale-105 hover:-translate-y-1 transition-all duration-300 shadow-xl">
+              Get Immediate Help
+            </button>
+
+            <button className="border border-white/20 bg-white/10 backdrop-blur-xl text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-white/20 hover:-translate-y-1 transition-all duration-300">
+              Explore Services
+            </button>
+
+          </div>
         </div>
       </div>
+
+      {/* Custom Animation */}
+      <style jsx>{`
+        @keyframes fadeInUp {
+          0% {
+            opacity: 0;
+            transform: translateY(40px);
+          }
+
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes fadeIn {
+          0% {
+            opacity: 0;
+          }
+
+          100% {
+            opacity: 1;
+          }
+        }
+
+        @keyframes zoomGlow {
+          0% {
+            opacity: 0;
+            transform: scale(0.7);
+            filter: blur(10px);
+          }
+
+          60% {
+            opacity: 1;
+            transform: scale(1.08);
+            filter: blur(0px);
+          }
+
+          100% {
+            opacity: 1;
+            transform: scale(1);
+            filter: blur(0px);
+          }
+        }
+      `}</style>
     </section>
   );
 };
 
-const InfoCard = ({ card }) => {
+
+
+
+// ==============================
+// CARD
+// ==============================
+
+
+
+const InfoCard = ({ card, index }) => {
+
   const IconComponent = LucideIcons[card.icon] || LucideIcons.Shield;
 
   return (
-    <div className="group bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-300 hover:-translate-y-1 flex flex-col h-full relative overflow-hidden">
-      <div className="absolute -right-4 -top-4 w-20 h-20 bg-blue-50 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-0"></div>
-      
-      <div className="relative z-10 flex flex-col h-full">
-        <div className="mb-4 inline-flex p-3 rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300 shadow-sm w-fit">
-          <IconComponent className="w-6 h-6" />
+    <div
+      className="group relative bg-white/80 backdrop-blur-xl border border-gray-200 rounded-2xl p-4 sm:p-5 overflow-hidden hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 shadow-md hover:shadow-2xl hover:shadow-blue-100 h-full opacity-0 animate-[cardEntrance_1s_cubic-bezier(0.22,1,0.36,1)_forwards]"
+      style={{
+  animationDelay: `${index * 0.12}s`,
+}}
+    >
+
+      {/* Animated Glow Background */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 bg-gradient-to-br from-blue-50 via-cyan-50 to-indigo-50"></div>
+
+      {/* Animated Border Glow */}
+      <div className="absolute inset-0 rounded-2xl border border-transparent group-hover:border-cyan-200 transition-all duration-500"></div>
+
+      {/* Top Border */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+
+      {/* Floating Light */}
+      <div className="absolute -top-10 -right-10 w-28 h-28 bg-cyan-300/20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-all duration-700 group-hover:scale-150"></div>
+
+      <div className="relative z-10 flex flex-col items-center text-center h-full">
+
+        {/* Icon */}
+        <div className="relative mb-4">
+
+          {/* Pulse Ring */}
+          <div className="absolute inset-0 rounded-2xl bg-cyan-400/20 scale-75 group-hover:scale-125 opacity-0 group-hover:opacity-100 transition-all duration-700 animate-ping"></div>
+
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-100 to-cyan-100 flex items-center justify-center text-blue-700 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-md">
+
+            <IconComponent className="w-6 h-6 group-hover:animate-bounce" />
+
+          </div>
         </div>
-        
-        <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors duration-300">
+
+        {/* Title */}
+        <h3 className="text-[15px] md:text-base font-extrabold text-gray-900 leading-snug mb-2 group-hover:text-blue-700 transition-all duration-300">
           {card.title}
         </h3>
-        
-        <p className="text-sm text-gray-500 leading-relaxed mb-6 flex-grow">
+
+        {/* Description */}
+        <p className="text-xs md:text-sm text-gray-500 leading-relaxed mb-5 flex-grow group-hover:text-gray-600 transition-colors duration-300">
           {card.description}
         </p>
+
+
+        {/* Button */}
         
-        <Link 
+        <Link
           to={`/details/${card.id}`}
-          className="inline-flex items-center text-sm text-blue-600 font-bold hover:text-blue-700 group/btn"
+          className="inline-flex items-center justify-center gap-1 text-sm font-bold text-blue-600 hover:text-blue-800 transition-all duration-300 group/link"
         >
           <span className="relative">
             Learn More
-            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover/btn:w-full transition-all duration-300"></span>
+
+            <span className="absolute left-0 -bottom-0.5 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover/link:w-full"></span>
           </span>
-          <ArrowUpRight className="ml-1.5 w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+
+          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
         </Link>
       </div>
+      
+
+      {/* Animation */}
+   
+
+   
+   <style jsx>{`
+  @keyframes cardEntrance {
+
+    0% {
+      opacity: 0;
+      transform:
+        perspective(1400px)
+        rotateX(18deg)
+        rotateY(-8deg)
+        translateY(80px)
+        scale(0.88);
+    }
+
+    40% {
+      opacity: 0.7;
+      transform:
+        perspective(1400px)
+        rotateX(-6deg)
+        rotateY(4deg)
+        translateY(-14px)
+        scale(1.03);
+    }
+
+    65% {
+      opacity: 1;
+      transform:
+        perspective(1400px)
+        rotateX(3deg)
+        rotateY(-2deg)
+        translateY(6px)
+        scale(0.99);
+    }
+
+    85% {
+      transform:
+        perspective(1400px)
+        rotateX(-1deg)
+        rotateY(1deg)
+        translateY(-2px)
+        scale(1.01);
+    }
+
+    100% {
+      opacity: 1;
+      transform:
+        perspective(1400px)
+        rotateX(0deg)
+        rotateY(0deg)
+        translateY(0px)
+        scale(1);
+    }
+  }
+`}</style>
     </div>
   );
-};
+}
 
-// --- EXPORTED PAGES ---
+// ==============================
+// HOME PAGE
+// ==============================
 
 export const Home = () => {
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-gradient-to-b from-white via-slate-50 to-blue-50 min-h-screen">
+
       <Hero />
-      
-      <section id="cards-grid" className="py-16 bg-gray-50/50">
+
+      {/* Reduced Gap */}
+      <section id="cards-grid" className="py-10 sm:py-12">
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Support Categories</h2>
-            <p className="text-sm md:text-base text-gray-600 max-w-2xl mx-auto">
-              Select a category to find specialized assistance, legal rights information, and recovery resources.
+
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-xs font-bold mb-4">
+              Professional Assistance Categories
+            </div>
+
+            <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-3">
+              Support Categories
+            </h2>
+
+            <p className="text-sm md:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed">
+              Select a category to find specialized assistance,
+              legal rights information, and recovery resources.
             </p>
           </div>
+
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {/* Smaller Responsive Cards */}
+<div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-5">
+
             {cardData.map((card) => (
               <InfoCard key={card.id} card={card} />
             ))}
+
           </div>
         </div>
       </section>
 
-      <section className="py-16 border-t border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-blue-600 to-purple-700 rounded-3xl md:rounded-[3rem] p-8 md:p-16 text-center relative overflow-hidden shadow-2xl">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-48 -mt-48 blur-3xl"></div>
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-400/20 rounded-full -ml-48 -mb-48 blur-3xl"></div>
-            
-            <h2 className="text-2xl md:text-4xl font-bold text-white mb-4 relative z-10">
-              Need Immediate Assistance?
-            </h2>
-            <p className="text-blue-100 text-base md:text-lg mb-8 max-w-2xl mx-auto relative z-10">
-              Our 24/7 emergency response team is standing by to help you secure your digital presence and begin the healing process.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
-              <button className="bg-white text-blue-600 px-8 py-3 rounded-xl font-bold text-base hover:bg-blue-50 transition-all shadow-xl">
-                Contact Hotline
-              </button>
-              <button className="bg-transparent text-white border-2 border-white/30 px-8 py-3 rounded-xl font-bold text-base hover:bg-white/10 transition-all">
-                Live Chat Support
-              </button>
-            </div>
-          </div>
+      {/* CTA SECTION */}
+
+
+
+<section className="py-10">
+
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 p-6 md:p-10 shadow-2xl">
+
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.18),transparent_35%)]"></div>
+
+      <div className="absolute -top-20 -right-20 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
+
+      <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-cyan-400/20 rounded-full blur-3xl"></div>
+
+      <div className="relative z-10 text-center">
+
+        <h2 className="text-2xl md:text-4xl font-black text-white mb-3">
+          Need Immediate Assistance?
+        </h2>
+
+        <p className="text-blue-100 text-sm md:text-base max-w-xl mx-auto mb-6 leading-relaxed">
+          Our 24/7 emergency response team is standing by to help you secure your digital presence and begin the healing process.
+        </p>
+
+        <div className="flex flex-col sm:flex-row justify-center gap-3">
+
+          <button className="bg-white text-blue-700 px-6 py-2.5 rounded-xl font-bold hover:scale-105 transition-all duration-300 shadow-2xl text-sm">
+            Contact Hotline
+          </button>
+
+          <button className="border border-white/30 bg-white/10 backdrop-blur-xl text-white px-6 py-2.5 rounded-xl font-bold hover:bg-white/20 transition-all duration-300 text-sm">
+            Live Chat Support
+          </button>
+
         </div>
-      </section>
+      </div>
     </div>
+  </div>
+</section>
+</div>
   );
-};
+}
+      
+
+
+
+// ==============================
+// DETAILS PAGE
+// ==============================
 
 export const Details = () => {
+
   const { id } = useParams();
   const navigate = useNavigate();
+
   const card = cardData.find((c) => c.id === parseInt(id));
 
   useEffect(() => {
@@ -322,10 +593,21 @@ export const Details = () => {
 
   if (!card) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-4">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Content Not Found</h1>
-        <p className="text-gray-600 mb-8">The support category you're looking for doesn't exist.</p>
-        <Link to="/" className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold">Back to Home</Link>
+      <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-white">
+        <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          Content Not Found
+        </h1>
+
+        <p className="text-gray-600 mb-8">
+          The support category you're looking for doesn't exist.
+        </p>
+
+        <Link
+          to="/"
+          className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold"
+        >
+          Back to Home
+        </Link>
       </div>
     );
   }
@@ -333,65 +615,100 @@ export const Details = () => {
   const IconComponent = LucideIcons[card.icon] || LucideIcons.Shield;
 
   return (
-    <div className="bg-white min-h-screen pt-20 pb-16">
+    <div className="bg-gradient-to-b from-white via-slate-50 to-blue-50 min-h-screen pt-20 pb-16">
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+
         <nav className="flex items-center space-x-2 text-xs font-medium text-gray-500 mb-8 overflow-x-auto whitespace-nowrap">
           <Link to="/" className="hover:text-blue-600 flex items-center">
             <HomeIcon className="w-3.5 h-3.5 mr-1.5" />
             Home
           </Link>
+
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-blue-600">{card.title}</span>
+
+          <span className="text-blue-600">
+            {card.title}
+          </span>
         </nav>
 
-        <button 
+        <button
           onClick={() => navigate(-1)}
           className="group inline-flex items-center text-sm text-gray-600 hover:text-blue-600 font-bold mb-8 transition-colors"
         >
           <div className="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center mr-3 group-hover:border-blue-200 group-hover:bg-blue-50 transition-all">
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           </div>
+
           Back to Services
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+
+          {/* LEFT */}
+
           <div className="lg:col-span-8">
-            <div className="inline-flex p-4 rounded-2xl bg-blue-50 text-blue-600 mb-6 shadow-sm">
+
+            <div className="inline-flex p-4 rounded-2xl bg-gradient-to-br from-blue-100 to-cyan-100 text-blue-700 mb-6 shadow-sm">
               <IconComponent className="w-10 h-10" />
             </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 mb-4 leading-tight">
+
+            <h1 className="text-3xl md:text-5xl font-black text-gray-900 mb-4 leading-tight">
               {card.title}
             </h1>
-            <p className="text-lg text-gray-600 leading-relaxed mb-8 pb-8 border-b border-gray-100">
+
+            <p className="text-lg text-gray-600 leading-relaxed mb-8 pb-8 border-b border-gray-200">
               {card.description}
             </p>
 
-            <div className="prose prose-blue max-w-none text-gray-700">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Overview</h3>
-              <p className="mb-8 text-base md:text-lg leading-relaxed">
+            <div className="bg-white rounded-3xl border border-gray-200 shadow-xl p-6 md:p-10">
+
+              <h3 className="text-2xl font-black text-gray-900 mb-5">
+                Overview
+              </h3>
+
+              <p className="mb-10 text-base md:text-lg leading-relaxed text-gray-700">
                 {card.content}
               </p>
 
-              <h3 className="text-xl font-bold text-gray-900 mb-4">What You Can Expect</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              <h3 className="text-2xl font-black text-gray-900 mb-5">
+                What You Can Expect
+              </h3>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+
                 {[
                   "Immediate technical assessment",
                   "Step-by-step legal guidance",
                   "Emotional and psychological support",
                   "Direct connection to law enforcement"
                 ].map((item, i) => (
-                  <div key={i} className="flex items-start space-x-3 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                  <div
+                    key={i}
+                    className="flex items-start space-x-3 p-5 rounded-2xl border border-gray-200 bg-slate-50 hover:bg-blue-50 transition-all duration-300"
+                  >
                     <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                    <span className="font-semibold text-gray-800 text-sm md:text-base">{item}</span>
+
+                    <span className="font-semibold text-gray-800 text-sm md:text-base">
+                      {item}
+                    </span>
                   </div>
                 ))}
+
               </div>
 
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-xl mb-8">
+              <div className="bg-blue-50 border border-blue-200 p-6 rounded-2xl">
+
                 <div className="flex items-center mb-3">
+
                   <Info className="w-5 h-5 text-blue-600 mr-2" />
-                  <h4 className="font-bold text-blue-900 text-lg">Confidentiality Guaranteed</h4>
+
+                  <h4 className="font-black text-blue-900 text-lg">
+                    Confidentiality Guaranteed
+                  </h4>
+
                 </div>
+
                 <p className="text-blue-800 text-sm md:text-base leading-relaxed">
                   All communications and reports submitted through this portal are encrypted and handled with the highest level of privacy. We do not share your information without your explicit consent.
                 </p>
@@ -399,32 +716,55 @@ export const Details = () => {
             </div>
           </div>
 
+          {/* RIGHT */}
+
           <div className="lg:col-span-4">
+
             <div className="sticky top-24 space-y-6">
-              <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-xl shadow-blue-50">
-                <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
+
+              <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-2xl">
+
+                <h4 className="text-lg font-black text-gray-900 mb-5 flex items-center">
+
                   <AlertCircle className="w-5 h-5 text-red-500 mr-2" />
+
                   Emergency Actions
                 </h4>
+
                 <div className="space-y-3">
-                  <button className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all shadow-lg shadow-red-100 text-base">
+
+                  <button className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all shadow-lg">
                     Report Now
                   </button>
-                  <button className="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-xl font-bold transition-all shadow-lg shadow-gray-200 text-base">
+
+                  <button className="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-xl font-bold transition-all shadow-lg">
                     Download Toolkit
                   </button>
+
                 </div>
               </div>
 
-              <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-                <h4 className="text-lg font-bold text-gray-900 mb-4">Need more help?</h4>
-                <p className="text-sm text-gray-600 mb-6">
+              <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-6 text-white shadow-2xl">
+
+                <h4 className="text-xl font-black mb-3">
+                  Need more help?
+                </h4>
+
+                <p className="text-sm text-blue-100 mb-5 leading-relaxed">
                   Our specialists are available for a private consultation.
                 </p>
-                <Link to="/details/19" className="text-blue-600 text-sm font-bold hover:underline inline-flex items-center">
-                  Go to Chat Support <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
+
+                <Link
+                  to="/details/19"
+                  className="inline-flex items-center text-sm font-bold hover:underline"
+                >
+                  Go to Chat Support
+
+                  <ArrowRight className="ml-1.5 w-4 h-4" />
                 </Link>
+
               </div>
+
             </div>
           </div>
         </div>
